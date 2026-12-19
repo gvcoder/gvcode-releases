@@ -11,7 +11,7 @@ Pre-built static binaries are published to the public releases repository (`gvco
 ```bash
 curl -fsSL https://raw.githubusercontent.com/gvcoder/gvcode-releases/main/install.sh | sh
 ```
-*(Installs `gvcode` and `gvcode-eval` into `~/.local/bin`. Windows users can download `gvcode_windows_amd64.zip` from the [Releases](https://github.com/gvcoder/gvcode-releases/releases) page.)*
+*(Installs `gvcode` and `gvcode-eval` into `~/.local/bin` for Linux & macOS. Pre-built archives are available on the [Releases](https://github.com/gvcoder/gvcode-releases/releases) page.)*
 
 ### Option 2: Install with Go (For Developers with Repo Access)
 If you have **Go 1.23+** installed:
@@ -44,6 +44,24 @@ gvcode --version
 ---
 
 ## 2. Configuration & API Key Setup
+
+### Quickest Setup (Recommended for New Users / BETA Testers)
+Run the interactive setup wizard — no manual JSON editing required:
+```bash
+gvcode --init
+```
+It lets you pick a provider (**OpenRouter**, **OpenAI**, **NVIDIA NIM Free**, **Ollama**, or **Custom**), choose a model, enter your API key with hidden input, and automatically saves `~/.config/gvcode/config.json` with `chmod 600`.
+
+You can run `gvcode --init` again anytime to add additional providers as named profiles, then switch between them with:
+```bash
+gvcode                  # uses your default provider
+gvcode --preset nvidia  # switches to your saved NVIDIA key & model
+gvcode --preset openai  # switches to your saved OpenAI key & model
+```
+
+*(If you run `gvcode` for the first time with no config or API key set, it will automatically offer to launch this wizard.)*
+
+---
 
 `gvcode` works with **any OpenAI-compatible API**—including OpenAI, **NVIDIA NIM (free developer tier)**, **Ollama (local & free)**, and OpenRouter.
 
@@ -135,7 +153,8 @@ gvcode -p "Summarize what main.go does"
 ### CLI Flags
 | Flag | Description |
 | :--- | :--- |
-| `--preset <name>` | Use a named provider preset (`openai`, `nvidia`, `ollama`, `openrouter`) |
+| `--init` | Run the interactive setup wizard to add/update provider profiles & API keys |
+| `--preset <name>` | Use a named provider preset or saved profile (`openai`, `nvidia`, `ollama`, `openrouter`) |
 | `--list-presets` | List built-in provider presets and exit |
 | `--model <name>` | Override the active model |
 | `--base-url <url>` | Override the OpenAI-compatible API base URL |

@@ -1,6 +1,6 @@
 # gvcode — Public Releases
 
-Pre-built static binaries and installer for **gvcode**, a lightweight CLI coding agent built in Go.
+Pre-built static binaries and installer for **gvcode**, a lightweight CLI coding agent built in Go (Linux & macOS).
 
 ## Install (Linux / macOS — No Go Required)
 
@@ -10,10 +10,13 @@ curl -fsSL https://raw.githubusercontent.com/gvcoder/gvcode-releases/main/instal
 
 Installs `gvcode` and `gvcode-eval` into `~/.local/bin` with SHA-256 checksum verification.
 
-## Windows
+## Quick Start
 
-Download `gvcode_windows_amd64.zip` from the [Releases](https://github.com/gvcoder/gvcode-releases/releases) page and extract `gvcode.exe` onto your `PATH`.
+Run the interactive setup wizard to configure your provider (OpenRouter, OpenAI, NVIDIA NIM free tier, or local Ollama):
 
-## Getting Started
+```bash
+gvcode --init
+gvcode
+```
 
-See [help.md](help.md) for API key setup (OpenAI, OpenRouter, NVIDIA NIM free tier, Ollama), slash commands, permissions, and evals.
+See [help.md](help.md) for full documentation, slash commands, permissions, and evals.
