@@ -35,10 +35,10 @@ gvcode --version
 
 > **For maintainers (publishing a public release from the private repo)**:
 > 1. Ensure the `RELEASE_TOKEN` secret (a Fine-Grained PAT with `Contents: Read and write` on `gvcoder/gvcode-releases`) is configured under *Settings → Secrets and variables → Actions*.
-> 2. Push a version tag and `.github/workflows/release.yml` will test, cross-compile Linux/macOS/Windows binaries, generate `checksums.txt`, and publish to `gvcoder/gvcode-releases`:
+> 2. Push a version tag and `.github/workflows/release.yml` will test, cross-compile Linux & macOS binaries, generate `checksums.txt`, and publish to `gvcoder/gvcode-releases`:
 > ```bash
-> git tag v0.2.1
-> git push origin v0.2.1
+> git tag v0.2.4
+> git push origin v0.2.4
 > ```
 
 ---
@@ -173,6 +173,7 @@ gvcode -p "Summarize what main.go does"
 | Command | What it does |
 | :--- | :--- |
 | `/help` | Show available commands |
+| `/init` | Explore the current repository and generate a concise `GVCODE.md` |
 | `/clear` | Clear conversation history (starts a new session ID) |
 | `/compact` | Summarize older turns to reduce context token usage |
 | `/sessions` | List recent saved sessions |
@@ -200,7 +201,7 @@ Before any mutating action runs, you'll see a **colored unified diff** (or the e
 - `n` — Deny (you can optionally type a short reason that gets sent back to the model so it can adjust its approach)
 
 ### Project Instructions (`GVCODE.md`)
-Drop a `GVCODE.md` (or `CLAUDE.md` / `AGENTS.md`) file in your repository root with project conventions (e.g., build commands, style rules), and `gvcode` will automatically include it in the system prompt.
+Run `/init` inside any repository to have `gvcode` inspect the codebase and generate a `GVCODE.md` automatically (or drop your own `GVCODE.md`, `CLAUDE.md`, or `AGENTS.md` in the repo root). `gvcode` automatically includes it in the system prompt on every session.
 
 ---
 
