@@ -154,6 +154,7 @@ gvcode -p "Summarize what main.go does"
 | Flag | Description |
 | :--- | :--- |
 | `--init` | Run the interactive setup wizard to add/update provider profiles & API keys |
+| `--plain` | Use the classic plain streaming REPL instead of the full-screen Bubble Tea TUI |
 | `--preset <name>` | Use a named provider preset or saved profile (`openai`, `nvidia`, `ollama`, `openrouter`) |
 | `--list-presets` | List built-in provider presets and exit |
 | `--model <name>` | Override the active model |
